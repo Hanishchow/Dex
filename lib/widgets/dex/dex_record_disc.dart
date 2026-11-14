@@ -1,3 +1,4 @@
+import 'package:mornye/theme/dex_palette.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -104,18 +105,8 @@ class _DiscPainter extends CustomPainter {
       c,
       r,
       Paint()
-        ..shader = const SweepGradient(
-          colors: [
-            Color(0xFF151516),
-            Color(0xFFB9B9BE),
-            Color(0xFFF8F8FA),
-            Color(0xFF3A3A3D),
-            Color(0xFF101011),
-            Color(0xFF8E8E93),
-            Color(0xFFEDEDF0),
-            Color(0xFF2A2A2D),
-            Color(0xFF151516),
-          ],
+        ..shader = SweepGradient(
+          colors: DexPalette.discSweep,
         ).createShader(rect),
     );
 
@@ -125,20 +116,8 @@ class _DiscPainter extends CustomPainter {
       c,
       r,
       Paint()
-        ..shader = const SweepGradient(
-          colors: [
-            Color(0x00FFFFFF),
-            Color(0x99FF5FD2),
-            Color(0x9973E6FF),
-            Color(0x99C8FF7A),
-            Color(0x99FFE066),
-            Color(0x999B6BFF),
-            Color(0x00FFFFFF),
-            Color(0x00FFFFFF),
-            Color(0x88FF8FB8),
-            Color(0x8878D8FF),
-            Color(0x00FFFFFF),
-          ],
+        ..shader = SweepGradient(
+          colors: DexPalette.discWedges,
         ).createShader(rect),
     );
 
@@ -149,14 +128,8 @@ class _DiscPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = r * 0.035
-        ..shader = const SweepGradient(
-          colors: [
-            Color(0x00FFFFFF),
-            Color(0x55FF8FB8),
-            Color(0x5586E3FF),
-            Color(0x55C6FFB0),
-            Color(0x00FFFFFF),
-          ],
+        ..shader = SweepGradient(
+          colors: DexPalette.discFringe,
           stops: [0.0, 0.25, 0.5, 0.75, 1.0],
         ).createShader(rect),
     );

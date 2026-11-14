@@ -1,3 +1,5 @@
+import 'package:mornye/edition/dex_edition.dart';
+import 'package:mornye/theme/dex_palette.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -148,7 +150,7 @@ class DexOrnament extends StatelessWidget {
           return const SizedBox.shrink();
         }
         final dark = Theme.of(context).brightness == Brightness.dark;
-        final tint = dark ? const Color(0xFFEFE6DD) : const Color(0xFF0A0A0A);
+        final tint = dark ? DexPalette.ornamentTint : const Color(0xFF0A0A0A);
         final strength = level == DexArtworkLevel.subtle ? 0.6 : 1.0;
         final dpr = MediaQuery.devicePixelRatioOf(context);
         final reduce = MediaQuery.disableAnimationsOf(context);
@@ -281,6 +283,7 @@ class _DexGothicBackdropState extends State<DexGothicBackdrop> {
   void initState() {
     super.initState();
     DexArt.load();
+    loadDexEdition();
   }
 
   @override

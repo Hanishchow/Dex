@@ -1,3 +1,4 @@
+import 'package:mornye/theme/dex_palette.dart';
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
@@ -19,10 +20,10 @@ import 'package:mornye/widgets/playback_seek_slider.dart';
 import 'package:mornye/widgets/player_lyrics_section.dart';
 import 'package:mornye/widgets/player_volume_control.dart';
 
-const _bone = Color(0xFFF2F2F2);
-const _ink = Color(0xFF0A0A0A);
-const _muted = Color(0xFF9A9A9E);
-const _chip = Color(0xFF2E2E31);
+Color get _bone => DexPalette.bone;
+Color get _ink => DexPalette.ink;
+Color get _muted => DexPalette.muted;
+Color get _chip => DexPalette.chip;
 
 /// Window width from which the card sits beside the page.
 const double dexNowPlayingCardBreakpoint = 1100;
@@ -87,7 +88,7 @@ class _DexNowPlayingCardState extends ConsumerState<DexNowPlayingCard> {
                 height: 54,
                 child: Row(
                   children: [
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(top: 14),
                       child: Text(
                         'NOW PLAYING',
@@ -125,7 +126,7 @@ class _DexNowPlayingCardState extends ConsumerState<DexNowPlayingCard> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(22),
                             child: art == null
-                                ? const ColoredBox(
+                                ? ColoredBox(
                                     color: _chip,
                                     child: Icon(
                                       Icons.music_note,
@@ -146,7 +147,7 @@ class _DexNowPlayingCardState extends ConsumerState<DexNowPlayingCard> {
                 item.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 20,
                   height: 1.2,
                   fontWeight: FontWeight.w700,
@@ -158,7 +159,7 @@ class _DexNowPlayingCardState extends ConsumerState<DexNowPlayingCard> {
                 item.artist ?? '',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 14, color: _muted),
+                style: TextStyle(fontSize: 14, color: _muted),
               ),
               const Expanded(flex: 2, child: _LyricsBand()),
               _Progress(item: item),
@@ -218,7 +219,7 @@ class _Progress extends ConsumerWidget {
         ref.watch(playbackPlayingProvider) &&
         !ref.watch(playbackLoadingProvider);
     final elapsed = position.inSeconds.clamp(0, duration.inSeconds);
-    const timeStyle = TextStyle(
+    final timeStyle = TextStyle(
       fontSize: 11,
       color: _muted,
       fontFeatures: [FontFeature.tabularFigures()],
@@ -298,7 +299,7 @@ class _TransportRow extends ConsumerWidget {
               child: SizedBox.square(
                 dimension: 58,
                 child: loading
-                    ? const Padding(
+                    ? Padding(
                         padding: EdgeInsets.all(18),
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
@@ -410,10 +411,10 @@ class _NotchedCardPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF232326), Color(0xFF18181A)],
+          colors: [DexPalette.cardTop, DexPalette.cardBottom],
         ).createShader(Offset.zero & size),
     );
     canvas.drawPath(
@@ -436,7 +437,7 @@ class _UtilityRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      const Expanded(child: PlayerVolumeControl(foreground: _bone)),
+      Expanded(child: PlayerVolumeControl(foreground: _bone)),
       if (desktopMiniPlayerSupported)
         _RoundChip(
           icon: Icons.picture_in_picture_alt_outlined,

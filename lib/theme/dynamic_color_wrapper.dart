@@ -1,3 +1,4 @@
+import 'package:mornye/theme/dex_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:mornye/theme/dex_gothic.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,83 +24,91 @@ class DynamicColorWrapper extends ConsumerWidget {
     // Both styles build below the same DynamicColorBuilder. Switching styles
     // must update the app in place: a different parent remounted the whole
     // app, losing its state and briefly mounting a second macOS menu bar.
-    return DynamicColorBuilder(
-      builder: (lightDynamic, darkDynamic) {
-        if (themeSettings.style == AppThemeStyle.mornye) {
+    return ValueListenableBuilder<DexStyle>(
+      valueListenable: dexStyle,
+      builder: (context, _, _) => DynamicColorBuilder(
+        builder: (lightDynamic, darkDynamic) {
+          if (themeSettings.style == AppThemeStyle.mornye) {
+            return builder(
+              applyDexGothic(
+                MornyeTheme.build(
+                  Brightness.light,
+                  accent: themeSettings.mornyeAccent,
+                  useSystemFont: themeSettings.useSystemFont,
+                  fontFamily: fontFamily,
+                  glassClarity: themeSettings.mornyeGlassClarity,
+                  glassOutlines: themeSettings.mornyeGlassOutlines,
+                ),
+              ),
+              applyDexGothic(
+                MornyeTheme.build(
+                  Brightness.dark,
+                  accent: themeSettings.mornyeAccent,
+                  useSystemFont: themeSettings.useSystemFont,
+                  fontFamily: fontFamily,
+                  glassClarity: themeSettings.mornyeGlassClarity,
+                  glassOutlines: themeSettings.mornyeGlassOutlines,
+                ),
+              ),
+              _mode(themeSettings.themeMode),
+            );
+          }
+
+          ColorScheme lightScheme;
+          ColorScheme darkScheme;
+
+          if (themeSettings.useDynamicColor &&
+              lightDynamic != null &&
+              darkDynamic != null) {
+            lightScheme = _toFlutterColorScheme(lightDynamic);
+            darkScheme = _toFlutterColorScheme(darkDynamic);
+          } else {
+            final seedColor = themeSettings.seedColor;
+            lightScheme = ColorScheme.fromSeed(
+              seedColor: seedColor,
+              brightness: Brightness.light,
+            );
+            darkScheme = ColorScheme.fromSeed(
+              seedColor: seedColor,
+              brightness: Brightness.dark,
+            );
+          }
+
+          if (themeSettings.useAmoled) {
+            darkScheme = _applyAmoledColors(darkScheme);
+          }
+
+          // Dex is strictly black and white: ignore the seed colour and the
+          // system accent, and build every component theme from the Dex palette.
+          lightScheme = dexColorScheme(Brightness.light);
+          darkScheme = dexColorScheme(Brightness.dark);
+
+          final lightTheme = AppTheme.light(
+            dynamicScheme: lightScheme,
+            useSystemFont: themeSettings.useSystemFont,
+            fontFamily: fontFamily,
+          );
+          final darkTheme = AppTheme.dark(
+            dynamicScheme: darkScheme,
+            isAmoled: themeSettings.useAmoled,
+            useSystemFont: themeSettings.useSystemFont,
+            fontFamily: fontFamily,
+          );
+
           return builder(
-            applyDexGothic(
-              MornyeTheme.build(
-                Brightness.light,
-                accent: themeSettings.mornyeAccent,
-                useSystemFont: themeSettings.useSystemFont,
-                fontFamily: fontFamily,
-                glassClarity: themeSettings.mornyeGlassClarity,
-                glassOutlines: themeSettings.mornyeGlassOutlines,
-              ),
-            ),
-            applyDexGothic(
-              MornyeTheme.build(
-                Brightness.dark,
-                accent: themeSettings.mornyeAccent,
-                useSystemFont: themeSettings.useSystemFont,
-                fontFamily: fontFamily,
-                glassClarity: themeSettings.mornyeGlassClarity,
-                glassOutlines: themeSettings.mornyeGlassOutlines,
-              ),
-            ),
-            themeSettings.themeMode,
+            applyDexGothic(lightTheme),
+            applyDexGothic(darkTheme),
+            _mode(themeSettings.themeMode),
           );
-        }
-
-        ColorScheme lightScheme;
-        ColorScheme darkScheme;
-
-        if (themeSettings.useDynamicColor &&
-            lightDynamic != null &&
-            darkDynamic != null) {
-          lightScheme = _toFlutterColorScheme(lightDynamic);
-          darkScheme = _toFlutterColorScheme(darkDynamic);
-        } else {
-          final seedColor = themeSettings.seedColor;
-          lightScheme = ColorScheme.fromSeed(
-            seedColor: seedColor,
-            brightness: Brightness.light,
-          );
-          darkScheme = ColorScheme.fromSeed(
-            seedColor: seedColor,
-            brightness: Brightness.dark,
-          );
-        }
-
-        if (themeSettings.useAmoled) {
-          darkScheme = _applyAmoledColors(darkScheme);
-        }
-
-        // Dex is strictly black and white: ignore the seed colour and the
-        // system accent, and build every component theme from the Dex palette.
-        lightScheme = dexColorScheme(Brightness.light);
-        darkScheme = dexColorScheme(Brightness.dark);
-
-        final lightTheme = AppTheme.light(
-          dynamicScheme: lightScheme,
-          useSystemFont: themeSettings.useSystemFont,
-          fontFamily: fontFamily,
-        );
-        final darkTheme = AppTheme.dark(
-          dynamicScheme: darkScheme,
-          isAmoled: themeSettings.useAmoled,
-          useSystemFont: themeSettings.useSystemFont,
-          fontFamily: fontFamily,
-        );
-
-        return builder(
-          applyDexGothic(lightTheme),
-          applyDexGothic(darkTheme),
-          themeSettings.themeMode,
-        );
-      },
+        },
+      ),
     );
   }
+
+  /// The special edition picks light or dark from its style.
+  ThemeMode _mode(ThemeMode m) => kSpecialEdition
+      ? (dexStyle.value.light ? ThemeMode.light : ThemeMode.dark)
+      : m;
 
   ColorScheme _toFlutterColorScheme(material_ui.ColorScheme scheme) {
     return ColorScheme.fromSeed(

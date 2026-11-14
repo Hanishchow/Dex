@@ -1,3 +1,4 @@
+import 'package:mornye/theme/dex_palette.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -185,7 +186,7 @@ class DexEmberField extends StatelessWidget {
       builder: (context, level, _) {
         if (level == DexArtworkLevel.off) return const SizedBox.shrink();
         final dark = Theme.of(context).brightness == Brightness.dark;
-        final color = dark ? const Color(0xFFEFE6DD) : const Color(0xFF0A0A0A);
+        final color = dark ? DexPalette.ember : const Color(0xFF0A0A0A);
         return IgnorePointer(
           child: RepaintBoundary(
             child: CustomPaint(

@@ -1,3 +1,5 @@
+import 'package:mornye/edition/dex_edition.dart';
+import 'package:mornye/theme/dex_palette.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -7,10 +9,10 @@ import 'package:mornye/widgets/cached_cover_image.dart';
 import 'package:mornye/widgets/dex/dex_pressable.dart';
 import 'package:mornye/widgets/desktop/dex_shell_frame.dart';
 
-const _bone = Color(0xFFF2F2F2);
-const _ink = Color(0xFF0A0A0A);
-const _muted = Color(0xFF9A9A9E);
-const _chip = Color(0xFF2E2E31);
+Color get _bone => DexPalette.bone;
+Color get _ink => DexPalette.ink;
+Color get _muted => DexPalette.muted;
+Color get _chip => DexPalette.chip;
 
 /// The top of Home in the Dex frame: three tilted cover cards fanned over
 /// a round play button, above a short list of rows. Both draw from the
@@ -59,6 +61,7 @@ class DexHomeDeck extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const DexEditionHeader(),
               _CardFan(items: fan, onItemTap: onItemTap, fanHeight: fanHeight),
               const SizedBox(height: 12),
               for (var i = 0; i < rows.length; i++)
@@ -68,6 +71,7 @@ class DexHomeDeck extends StatelessWidget {
                   height: rowHeight,
                   onTap: (ctx) => onItemTap(rows[i], ctx),
                 ),
+              const DexMemories(),
             ],
           ),
         );
@@ -125,7 +129,7 @@ class _CardFan extends StatelessWidget {
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: () => onItemTap(items[1], ctx),
-                    child: const SizedBox.square(
+                    child: SizedBox.square(
                       dimension: 64,
                       child: Icon(Icons.play_arrow, size: 34, color: _ink),
                     ),
@@ -153,7 +157,7 @@ class _FanCard extends StatelessWidget {
     hoverFill: false,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xFF222225),
+        color: DexPalette.fanCard,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: const Color(0x1FFFFFFF)),
         boxShadow: const [
@@ -182,7 +186,7 @@ class _FanCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Positioned(
+                Positioned(
                   top: 8,
                   right: 8,
                   child: DecoratedBox(
@@ -203,7 +207,7 @@ class _FanCard extends StatelessWidget {
               item.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: _bone,
@@ -213,7 +217,7 @@ class _FanCard extends StatelessWidget {
               item.artists.isEmpty ? (item.heading ?? '') : item.artists,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 11, color: _muted),
+              style: TextStyle(fontSize: 11, color: _muted),
             ),
             const SizedBox(height: 8),
             const _DashedLine(),
@@ -299,7 +303,7 @@ class DexTrackRow extends StatelessWidget {
                               imageUrl: item.coverUrl!,
                               memCacheWidth: 120,
                             )
-                          : const ColoredBox(
+                          : ColoredBox(
                               color: _chip,
                               child: Icon(Icons.music_note, color: _muted),
                             ),
@@ -314,7 +318,7 @@ class DexTrackRow extends StatelessWidget {
                           item.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: _bone,
@@ -324,7 +328,7 @@ class DexTrackRow extends StatelessWidget {
                           item.artists,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 12, color: _muted),
+                          style: TextStyle(fontSize: 12, color: _muted),
                         ),
                       ],
                     ),
@@ -334,7 +338,7 @@ class DexTrackRow extends StatelessWidget {
                     child: Text(
                       seconds > 0 ? formatClock(seconds) : '–',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: _muted,
                         fontFeatures: [FontFeature.tabularFigures()],

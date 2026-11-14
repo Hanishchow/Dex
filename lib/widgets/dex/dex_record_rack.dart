@@ -1,3 +1,5 @@
+import 'package:mornye/edition/dex_edition.dart';
+import 'package:mornye/theme/dex_palette.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -9,9 +11,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mornye/providers/music_player_provider.dart';
 import 'package:mornye/widgets/dex/dex_record_disc.dart';
 
-const _bone = Color(0xFFF2F2F2);
-const _ink = Color(0xFF0A0A0A);
-const _muted = Color(0xFF9A9A9E);
+Color get _bone => DexPalette.bone;
+Color get _ink => DexPalette.ink;
+Color get _muted => DexPalette.muted;
 
 /// Whether the record rack is folded away; the bottom strip then offers a
 /// "Show records" button instead.
@@ -51,6 +53,7 @@ class _DexRecordRackState extends ConsumerState<DexRecordRack>
   final Map<int, double> _lift = {};
   bool _dragging = false;
   bool _dragMoved = false;
+  DateTime _downAt = DateTime.now();
   double _dragStartX = 0;
   double _dragT0 = 0;
   Timer? _snapTimer;
@@ -308,6 +311,7 @@ class _DexRecordRackState extends ConsumerState<DexRecordRack>
                   onPointerDown: (e) {
                     _dragging = true;
                     _dragMoved = false;
+                    _downAt = DateTime.now();
                     _dragStartX = e.localPosition.dx;
                     _dragT0 = _t;
                   },
@@ -330,7 +334,15 @@ class _DexRecordRackState extends ConsumerState<DexRecordRack>
                       _kick();
                     } else {
                       final v = _tapeAt(g, e.localPosition);
-                      if (v != null) _activate(v);
+                      final held = DateTime.now().difference(_downAt);
+                      if (v != null &&
+                          kSpecialEdition &&
+                          held > const Duration(milliseconds: 600) &&
+                          _rel(v).abs() < 0.5) {
+                        showDexNote(context);
+                      } else if (v != null) {
+                        _activate(v);
+                      }
                     }
                   },
                   onPointerSignal: (e) => _onSignal(e, g),
@@ -519,8 +531,8 @@ class _FlarePainter extends CustomPainter {
       c,
       h * 0.95,
       Paint()
-        ..shader = const RadialGradient(
-          colors: [Color(0x40FFFFFF), Color(0x00FFFFFF)],
+        ..shader = RadialGradient(
+          colors: [DexPalette.bloom, Color(0x00FFFFFF)],
         ).createShader(Rect.fromCircle(center: c, radius: h * 0.95)),
     );
     final streak = Rect.fromCenter(center: c, width: h * 3.2, height: 6);
@@ -528,14 +540,14 @@ class _FlarePainter extends CustomPainter {
       streak,
       Paint()
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6)
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           colors: [
             Color(0x00FFFFFF),
-            Color(0x55FF7AA8),
-            Color(0x4478E8A0),
+            DexPalette.streak1,
+            DexPalette.streak2,
             Color(0x55FFFFFF),
-            Color(0x4478C8FF),
-            Color(0x55C890FF),
+            DexPalette.streak3,
+            DexPalette.streak4,
             Color(0x00FFFFFF),
           ],
         ).createShader(streak),
@@ -598,7 +610,7 @@ class _Caption extends StatelessWidget {
                   item.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 17,
                     height: 1.2,
                     fontWeight: FontWeight.w700,
@@ -618,7 +630,7 @@ class _Caption extends StatelessWidget {
                       .join('  /  '),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     letterSpacing: 0.6,
                     color: _muted,
@@ -644,7 +656,7 @@ class _Arrow extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 14),
     child: Material(
-      color: const Color(0xFF2E2E31),
+      color: DexPalette.chip,
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
@@ -657,10 +669,6 @@ class _Arrow extends StatelessWidget {
     ),
   );
 }
-
-// Keep the ink constant referenced for future label chips.
-// ignore: unused_element
-const _unused = _ink;
 
 /// A small pill button used to hide and show the rack.
 class DexRackChip extends StatelessWidget {
@@ -677,7 +685,7 @@ class DexRackChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: const Color(0xFF2E2E31),
+    color: DexPalette.chip,
     shape: const StadiumBorder(),
     child: InkWell(
       customBorder: const StadiumBorder(),
@@ -691,7 +699,7 @@ class DexRackChip extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
                 letterSpacing: 0.4,
                 fontWeight: FontWeight.w600,
@@ -772,7 +780,7 @@ class _QueueLinePainter extends CustomPainter {
       canvas.drawLine(
         Offset(0, y),
         Offset(x(current), y),
-        base..color = const Color(0xCCF2F2F2),
+        base..color = DexPalette.boneStrong,
       );
     }
     // Many tracks: skip dots so they never touch.
@@ -787,7 +795,7 @@ class _QueueLinePainter extends CustomPainter {
         isFocus ? 5 : (isCurrent ? 4 : 2.5),
         Paint()
           ..color = isFocus || played
-              ? const Color(0xFFF2F2F2)
+              ? DexPalette.bone
               : const Color(0x66FFFFFF),
       );
       if (isCurrent) {
@@ -797,7 +805,7 @@ class _QueueLinePainter extends CustomPainter {
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.2
-            ..color = const Color(0xCCF2F2F2),
+            ..color = DexPalette.boneStrong,
         );
       }
     }

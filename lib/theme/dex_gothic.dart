@@ -1,3 +1,4 @@
+import 'package:mornye/theme/dex_palette.dart';
 import 'package:flutter/material.dart';
 
 /// Dex's gothic skin, applied on top of whichever theme style is active.
@@ -21,14 +22,17 @@ ColorScheme dexColorScheme(Brightness brightness) {
     seedColor: const Color(0xFF808080),
     brightness: brightness,
   );
+  if (kSpecialEdition) return _styleScheme(base, dexStyle.value);
   return brightness == Brightness.dark ? _darkScheme(base) : _lightScheme(base);
 }
 
 ThemeData applyDexGothic(ThemeData theme) {
   final dark = theme.brightness == Brightness.dark;
-  final scheme = dark
-      ? _darkScheme(theme.colorScheme)
-      : _lightScheme(theme.colorScheme);
+  final scheme = kSpecialEdition
+      ? _styleScheme(theme.colorScheme, dexStyle.value)
+      : (dark
+            ? _darkScheme(theme.colorScheme)
+            : _lightScheme(theme.colorScheme));
 
   TextStyle? heading(TextStyle? style, {double spacing = 0.6}) =>
       style?.copyWith(fontFamily: dexHeadingFont, letterSpacing: spacing);
@@ -62,6 +66,30 @@ ThemeData applyDexGothic(ThemeData theme) {
       theme.textTheme,
     ).apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface),
     primaryTextTheme: headings(theme.primaryTextTheme),
+  );
+}
+
+/// A special-edition style on top of the Dex scheme. Anything the style does
+/// not name keeps the Dex value.
+ColorScheme _styleScheme(ColorScheme base, DexStyle style) {
+  final b = style.light ? _lightScheme(base) : _darkScheme(base);
+  final c = style.containers;
+  return b.copyWith(
+    brightness: style.light ? Brightness.light : Brightness.dark,
+    primary: style.primary,
+    onPrimary: style.onPrimary,
+    secondary: style.secondary,
+    tertiary: style.tertiary,
+    surface: style.surface,
+    onSurface: style.onSurface,
+    onSurfaceVariant: style.onSurfaceVariant,
+    outline: style.outline,
+    outlineVariant: style.outlineVariant,
+    surfaceContainerLowest: c.length > 4 ? c[0] : null,
+    surfaceContainerLow: c.length > 4 ? c[1] : null,
+    surfaceContainer: c.length > 4 ? c[2] : null,
+    surfaceContainerHigh: c.length > 4 ? c[3] : null,
+    surfaceContainerHighest: c.length > 4 ? c[4] : null,
   );
 }
 

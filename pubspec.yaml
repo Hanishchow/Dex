@@ -192,6 +192,8 @@ flutter:
     - NOTICE
     - assets/images/
     - assets/gothic/
+    - assets/edition/
+    - assets/edition/photos/
     - assets/fonts/Inter-LICENSE.txt
     - assets/fonts/GoogleSansFlex-LICENSE.txt
     - assets/fonts/Cinzel-OFL.txt

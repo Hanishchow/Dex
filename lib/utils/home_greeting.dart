@@ -1,6 +1,8 @@
 import 'dart:math';
 
+import 'package:mornye/edition/dex_edition.dart';
 import 'package:mornye/l10n/app_localizations.dart';
+import 'package:mornye/theme/dex_palette.dart';
 
 /// Picked once per launch: the greeting holds still while browsing and
 /// changes the next time the app opens.
@@ -14,6 +16,9 @@ String homeGreeting(
   DateTime? now,
   int? variant,
 }) {
+  // The special edition greets her by name alone.
+  final herName = dexEdition.value?.herName.trim() ?? '';
+  if (kSpecialEdition && herName.isNotEmpty) return herName;
   final hour = (now ?? DateTime.now()).hour;
   final options = switch (hour) {
     >= 5 && < 12 => [

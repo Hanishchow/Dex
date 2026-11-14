@@ -1,3 +1,5 @@
+import 'package:mornye/edition/dex_edition.dart';
+import 'package:mornye/theme/dex_palette.dart';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -13,8 +15,8 @@ import 'package:mornye/widgets/desktop/dex_now_playing_card.dart';
 /// panel, pill navigation and icon rail) instead of the sidebar layouts.
 const bool dexFloatingFrame = true;
 
-const _bone = Color(0xFFF2F2F2);
-const _ink = Color(0xFF0A0A0A);
+Color get _bone => DexPalette.bone;
+Color get _ink => DexPalette.ink;
 
 /// The Dex desktop frame: a charcoal scene with a light beam, one large
 /// rounded glass panel holding the icon rail and the page, a pill navigation
@@ -42,14 +44,22 @@ class DexShellFrame extends StatelessWidget {
   final Widget? playerBar;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<DexStyle>(
+    valueListenable: dexStyle,
+    // A new key remounts the frame and the pages in it, so every widget
+    // picks up the new style's colors.
+    builder: (context, style, _) =>
+        KeyedSubtree(key: ValueKey(style.id), child: _body(context)),
+  );
+
+  Widget _body(BuildContext context) {
     final player = playerBar;
     const left = 40.0;
     const right = 20.0;
     const top = 46.0;
     final bottom = player == null ? 20.0 : 8.0;
     return ColoredBox(
-      color: const Color(0xFF080809),
+      color: DexPalette.scene,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -58,6 +68,12 @@ class DexShellFrame extends StatelessWidget {
               child: CustomPaint(painter: _ScenePainter()),
             ),
           ),
+          if (kSpecialEdition)
+            const Positioned.fill(
+              child: IgnorePointer(
+                child: RepaintBoundary(child: DexEditionHero()),
+              ),
+            ),
           Column(
             children: [
               Expanded(
@@ -138,7 +154,7 @@ Widget _glassTheme(BuildContext context, Widget child) {
   var theme = Theme.of(context);
   // The panel is always dark, so a light app theme is switched to the dark
   // Dex palette inside it; otherwise dark text would sit on dark glass.
-  if (theme.brightness == Brightness.light) {
+  if (theme.brightness == Brightness.light && !dexStyle.value.light) {
     final dark = dexColorScheme(Brightness.dark);
     theme = theme.copyWith(
       colorScheme: dark,
@@ -154,7 +170,7 @@ Widget _glassTheme(BuildContext context, Widget child) {
   return Theme(
     data: theme.copyWith(
       scaffoldBackgroundColor: Colors.transparent,
-      colorScheme: theme.colorScheme.copyWith(surface: const Color(0xFF19191B)),
+      colorScheme: theme.colorScheme.copyWith(surface: DexPalette.pageSurface),
     ),
     child: child,
   );
@@ -225,10 +241,10 @@ class _ScenePainter extends CustomPainter {
       ..lineTo(size.width, size.height * 0.55)
       ..close();
     final paint = Paint()
-      ..shader = const LinearGradient(
+      ..shader = LinearGradient(
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
-        colors: [Color(0x40FFFFFF), Color(0x00FFFFFF)],
+        colors: [DexPalette.bloom, Color(0x00FFFFFF)],
       ).createShader(Offset.zero & size)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 70);
     canvas.drawPath(beam, paint);
@@ -260,10 +276,10 @@ class _GlassPanel extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(30),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF1F1F21), Color(0xFF141415)],
+            colors: [DexPalette.panelTop, DexPalette.panelBottom],
           ),
           border: Border.all(color: const Color(0x1FFFFFFF)),
         ),
@@ -277,25 +293,50 @@ class _TitlePill extends StatelessWidget {
   const _TitlePill();
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: const Color(0xFF262628),
-      borderRadius: BorderRadius.circular(999),
-      border: Border.all(color: const Color(0x1FFFFFFF)),
-    ),
-    child: const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: Text(
-        'Dex',
-        style: TextStyle(
-          fontFamily: dexBlackletterFont,
-          fontSize: 24,
-          height: 1.1,
-          color: _bone,
+  Widget build(BuildContext context) {
+    final pill = DecoratedBox(
+      decoration: BoxDecoration(
+        color: DexPalette.titlePill,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: const Color(0x1FFFFFFF)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        child: Text(
+          'Dex',
+          style: TextStyle(
+            fontFamily: dexBlackletterFont,
+            fontSize: 24,
+            height: 1.1,
+            color: _bone,
+          ),
         ),
       ),
-    ),
-  );
+    );
+    if (!kSpecialEdition) return pill;
+    // In the special edition the pill switches between its styles.
+    return Tooltip(
+      message: 'Change style',
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: () async {
+            await cycleDexStyle();
+            if (!context.mounted) return;
+            ScaffoldMessenger.maybeOf(context)
+              ?..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(
+                  duration: const Duration(milliseconds: 1400),
+                  content: Text(dexStyle.value.name),
+                ),
+              );
+          },
+          child: pill,
+        ),
+      ),
+    );
+  }
 }
 
 class _TopNav extends StatelessWidget {
@@ -316,7 +357,7 @@ class _TopNav extends StatelessWidget {
       filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: const Color(0xCC2A2A2C),
+          color: DexPalette.navBg,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: const Color(0x26FFFFFF)),
         ),
@@ -370,7 +411,7 @@ class _NavTab extends StatelessWidget {
             height: 1.2,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.3,
-            color: selected ? _ink : const Color(0xFFCFCFCF),
+            color: selected ? _ink : DexPalette.boneDim,
           ),
         ),
       ),
@@ -399,7 +440,7 @@ class _IconRail extends StatelessWidget {
     final dot = (pitch * 0.5).clamp(34.0, 44.0);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xFF232325),
+        color: DexPalette.rail,
         borderRadius: BorderRadius.circular(metrics.railWidth / 2),
         border: Border.all(color: const Color(0x1AFFFFFF)),
       ),
@@ -443,7 +484,7 @@ class _RailButton extends StatelessWidget {
   Widget build(BuildContext context) => Tooltip(
     message: destination.label,
     child: Material(
-      color: selected ? _bone : const Color(0xFF38383A),
+      color: selected ? _bone : DexPalette.railDot,
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
@@ -453,7 +494,7 @@ class _RailButton extends StatelessWidget {
           child: Icon(
             selected ? destination.selectedIcon : destination.icon,
             size: dimension * 0.48,
-            color: selected ? _ink : const Color(0xFFD8D8D8),
+            color: selected ? _ink : DexPalette.boneDim,
           ),
         ),
       ),

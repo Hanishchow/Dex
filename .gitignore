@@ -112,3 +112,12 @@ NUL
 *.log
 hs_err_*.log
 flutter_*.log
+
+# Special edition: personal pictures and details stay out of the public repo
+assets/edition/hero_*
+assets/edition/edition.json
+assets/edition/photos/*
+!assets/edition/photos/.gitkeep
+
+# Special edition builds
+Dex-special-edition-*.zip
