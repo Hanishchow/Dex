@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-preset="commerce-media">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dex Music Player — Hanish Chowdary N</title>
+  <link rel="canonical" href="https://hanishchow.github.io/Dex/" />
+  <meta name="author" content="Hanish Chowdary N" />
+  <meta name="description" content="Desktop-first Flutter + Rust music player fork of Mornye with Cinzel/UnifrakturCook typography, ASCII boot, and Scoop packaging." />
+  <meta name="theme-color" content="#2b1619" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hanish Chowdary — Projects" />
+  <meta property="og:title" content="Dex Music Player — Dex" />
+  <meta property="og:description" content="Desktop-first Flutter + Rust music player fork of Mornye with Cinzel/UnifrakturCook typography, ASCII boot, and Scoop packaging." />
+  <meta property="og:url" content="https://hanishchow.github.io/Dex/" />
+  <meta property="og:image" content="https://hanishchow.github.io/projects/assets/og/dex.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Dex Music Player architecture and overview card" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dex Music Player — Dex" />
+  <meta name="twitter:description" content="Desktop-first Flutter + Rust music player fork of Mornye with Cinzel/UnifrakturCook typography, ASCII boot, and Scoop packaging." />
+  <meta name="twitter:image" content="https://hanishchow.github.io/projects/assets/og/dex.png" />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Mono:wght@500&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Dex Music Player",
+  "description": "Gothic monochrome desktop build of the LGPL-3.0 Mornye music player featuring Cinzel/UnifrakturCook type, ASCII boot, and a Rust audio core.",
+  "url": "https://hanishchow.github.io/Dex/",
+  "codeRepository": "https://github.com/Hanishchow/Dex",
+  "author": {
+    "@type": "Person",
+    "name": "Hanish Chowdary N",
+    "url": "https://hanishchow.github.io/"
+  },
+  "isPartOf": "https://hanishchow.github.io/projects/dex/"
+}
+  </script>
+</head>
+<body>
+  <header class="top-chrome" aria-label="Primary navigation">
+    <div class="top-chrome__inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a class="crumb-link pressable" href="https://hanishchow.github.io/projects/">← All Projects</a>
+        <span class="type-mono" aria-hidden="true">/</span>
+        <span class="type-mono">Commerce / Media</span>
+      </nav>
+      <div class="top-actions" data-gh-repo="Dex">
+        <span class="crumb-link" data-gh-stars hidden aria-label="GitHub Stars"></span>
+        <a class="pill-btn pressable" href="https://github.com/Hanishchow/Dex" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+        <a class="pill-btn pill-btn--primary pressable" href="https://hanishchow.github.io/projects/dex/">Full Case Study →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section data-reveal>
+      <div class="eyebrow-row type-mono">
+        <span>REPO SHOWCASE · COMMERCE / MEDIA · FLUTTER + RUST</span>
+        <span class="status-chip"><span class="status-dot" aria-hidden="true"></span>LGPL-3.0 Desktop Build + Scoop</span>
+      </div>
+      <h1 class="hero-title">Dex Music Player</h1>
+      <p class="hero-lead">Gothic monochrome desktop build of the LGPL-3.0 Mornye music player featuring Cinzel/UnifrakturCook type, ASCII boot, and a Rust audio core.</p>
+
+      <div class="cta-row">
+        <a class="pill-btn pill-btn--primary pressable" href="https://hanishchow.github.io/projects/dex/">View Full Case Study on Portfolio →</a>
+        <a class="pill-btn pressable" href="https://github.com/Hanishchow/Dex" target="_blank" rel="noopener noreferrer">Inspect Source on GitHub ↗</a>
+        
+        <a class="pill-btn pressable" href="https://hanishchow.github.io/projects/">All 19 Projects</a>
+      </div>
+
+      <aside class="honest-banner" aria-label="Verification and honest status disclosures">
+        <div class="honest-banner__head type-mono">Verification &amp; Honest Status</div>
+        <ul>
+          <li>LGPL-3.0 derivative of Mornye by zarzet and contributors; core Rust playback backend, EBU R128 loudness, SMB/WebDAV/OpenSubsonic storage, and lyrics engine belong to Mornye upstream.</li>
+          <li>Windows x64 Scoop builds (scoop-dex) are unsigned (triggers Windows SmartScreen warning); macOS builds are unnotarized.</li>
+          <li>Private personal build variants are strictly excluded.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="diagram-stage" data-reveal aria-label="Architecture diagram">
+      <div class="diagram-stage__bar type-mono">
+        <span>System Architecture</span>
+        <span>Hanishchow/Dex</span>
+      </div>
+      <svg class="diagram-svg" viewBox="0 0 880 310" role="img" aria-label="Dex Flutter + Rust Audio Architecture">
+          <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+          </defs>
+          <rect x="1" y="1" width="878" height="308" rx="10" fill="var(--bg-elevated)" stroke="var(--border-subtle)" />
+          <text x="24" y="30" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11" letter-spacing="1.4">DEX (LGPL-3.0) · GOTHIC DESKTOP UI OVER MORNYE RUST CORE</text>
+          <line x1="236" y1="131" x2="281" y2="131" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow)" />
+          <text x="258" y="125" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">FFI</text>
+          <line x1="525" y1="112" x2="571" y2="88" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow)" />
+          <text x="548" y="94" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">DSP</text>
+          <line x1="525" y1="148" x2="571" y2="178" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow)" />
+          <text x="548" y="157" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">Pkg</text>
+          <rect x="26" y="94" width="210" height="74" rx="8" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2" />
+          <text x="40" y="122" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="14" font-weight="600">Flutter Desktop UI</text>
+          <text x="40" y="143" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="10.5">Gothic B&amp;W · ASCII Boot</text>
+          <rect x="285" y="94" width="240" height="74" rx="8" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2" />
+          <text x="299" y="122" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="14" font-weight="600">Mornye Rust Core</text>
+          <text x="299" y="143" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="10.5">EBU R128 · SMB · WebDAV</text>
+          <rect x="575" y="56" width="275" height="62" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.2" />
+          <text x="589" y="84" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="14" font-weight="600">Audio &amp; Lyrics Engine</text>
+          <text x="589" y="105" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="10.5">LGPL FFmpeg · Word-Synced</text>
+          <rect x="575" y="148" width="275" height="62" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.2" />
+          <text x="589" y="176" fill="var(--ink-primary)" font-family="var(--font-sans)" font-size="14" font-weight="600">scoop-dex Bucket</text>
+          <text x="589" y="197" fill="var(--ink-secondary)" font-family="var(--font-mono)" font-size="10.5">Windows x64 Distribution</text>
+          </svg>
+    </section>
+
+    <section class="spec-grid" data-reveal aria-label="Repository specifications">
+      <div class="spec-cell">
+        <div class="spec-cell__label type-mono">Role &amp; Scope</div>
+        <div class="spec-cell__val">Desktop Client Fork</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-cell__label type-mono">Verified Status</div>
+        <div class="spec-cell__val">LGPL-3.0 · Active CI</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-cell__label type-mono">Core Stack</div>
+        <div class="spec-cell__val">Flutter / Dart · Rust · Scoop</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-cell__label type-mono">License</div>
+        <div class="spec-cell__val">LGPL-3.0</div>
+      </div>
+    </section>
+
+    <div class="modules">
+      <section class="module-card" data-reveal>
+        <div class="type-mono">01 · Problem &amp; Constraint</div>
+        <h2>Why This Exists</h2>
+        <p>Most cross-platform music apps behave like stretched mobile shells and rarely combine strict monochrome gothic desktop typography with a native Rust playback and network-storage engine.</p>
+      </section>
+
+      <section class="module-card" data-reveal>
+        <div class="type-mono">02 · System Architecture</div>
+        <h2>How Dex Music Player Works</h2>
+        <p>Customizes Mornye’s Flutter desktop shell (lib/, assets/) with high-contrast black-and-white polarity, Cinzel/UnifrakturCook typography, an ASCII startup boot screen, and desktop-tuned layout states—bridging down to Mornye’s Rust audio core and Windows Scoop bucket (scoop-dex).</p>
+        <div class="chip-row">
+          <span class="chip">Dart</span>
+          <span class="chip">Flutter</span>
+          <span class="chip">Rust</span>
+          <span class="chip">LGPL-3.0</span>
+          <span class="chip">FFmpeg</span>
+          <span class="chip">Scoop</span>
+        </div>
+      </section>
+
+      <section class="module-card" data-reveal>
+        <div class="type-mono">03 · Technical Highlights &amp; Verification</div>
+        <h2>Key Engineering Details</h2>
+        <ul class="highlights-list">
+          <li><strong>Gothic monochrome craft:</strong> Replaces default Material color palettes with stark black/white contrast and custom desktop interaction states.</li>
+          <li><strong>Inherited Rust core:</strong> Retains EBU R128 ReplayGain normalization, synced word-by-word lyrics, duplicate review, and SMB/WebDAV/OpenSubsonic support.</li>
+          <li><strong>Scoop Windows delivery:</strong> Paired with Hanishchow/scoop-dex for one-command Windows x64 installation and updates.</li>
+        </ul>
+      </section>
+
+      <section class="inspector" data-inspector data-reveal aria-label="Interactive architecture inspector">
+        <div class="type-mono" style="margin-bottom:0.75rem;">Interactive Spec Inspector</div>
+        <div class="tab-bar" role="tablist">
+          <div class="tab-indicator" aria-hidden="true"></div>
+          <button class="tab-btn pressable" role="tab" data-tab="t0" aria-selected="true">Desktop Stack</button>
+          <button class="tab-btn pressable" role="tab" data-tab="t1" aria-selected="false">Attribution &amp; CI</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" data-panel="t0" >
+          <p>Visual desktop overhaul over Mornye’s Rust + FFmpeg playback architecture.</p>
+          <pre>Flutter Desktop Shell (Gothic B&amp;W · Cinzel / UnifrakturCook · ASCII Boot)
+  └─ FFI Bridges -&gt; Mornye Rust Core (EBU R128 · SMB/WebDAV/Subsonic · Lyrics)
+  └─ Distribution: scoop-dex Windows x64 bucket</pre>
+        </div>
+        <div class="tab-panel" role="tabpanel" data-panel="t1" hidden>
+          <p>Respects LGPL-3.0 upstream credit and path-filtered CI.</p>
+          <pre>Upstream : Mornye by zarzet &amp; contributors (LGPL-3.0)
+Scoop    : https://github.com/Hanishchow/scoop-dex
+CI Note  : Existing ci.yml uses dorny/paths-filter; untouched by Pages.</pre>
+        </div>
+      </section>
+
+      <section class="module-card" data-reveal>
+        <div class="type-mono">04 · Related Ecosystem Links</div>
+        <h2>Connected Repositories &amp; Live Sites</h2>
+        <div class="repo-links-grid">
+          <a class="repo-link-card pressable" href="https://github.com/Hanishchow/scoop-dex" target="_blank" rel="noopener noreferrer"><span>scoop-dex (Scoop Bucket)</span><span class="type-mono">↗</span></a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-pager" data-reveal>
+      <a class="pill-btn pressable" href="https://hanishchow.github.io/projects/">← Back to Projects Hub</a>
+      <a class="pill-btn pill-btn--primary pressable" href="https://hanishchow.github.io/projects/dex/">Open Dex Case Study →</a>
+      <a class="pill-btn pressable" href="https://hanishchow.github.io/">hanishchow.dev</a>
+    </footer>
+  </main>
+
+  <script type="module" src="spring.js"></script>
+</body>
+</html>
